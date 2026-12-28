@@ -1,0 +1,22 @@
+[package]
+name = "fs-format-toml"
+description = "The one reader of TOML text that starts with its format key: the first key is `format` with the expected value, then a typed struct of the caller, refused as a whole"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+readme = "README.md"
+
+[dependencies]
+# Foreign crates, used unchanged: `toml` reads the text, `serde` names the typed target.
+toml = { version = "0.9", default-features = false, features = ["parse", "serde"] }
+serde = "1"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[lints]
+workspace = true
